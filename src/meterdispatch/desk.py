@@ -56,7 +56,7 @@ class SearchDesk:
         with self.store.transaction(write=True) as ledger:
             current = self.views(ledger, now)
             live = self.binding(current, reader, now)
-            cached = slips.retry(ledger, key, raw, reader, live)
+            cached = slips.retry(ledger, key, raw, reader, live, now)
             if cached is not None:
                 return cached
             prior_id = raw.get('prior')
@@ -64,7 +64,7 @@ class SearchDesk:
                 if not confidential:
                     raise Fault('UNSUPPORTED_CONTEXT', '本查询接口处理单次独立请求')
                 prior_id = string(prior_id, 'prior', 90)
-            previous, status = slips.previous(ledger, prior_id, reader, live)
+            previous, status = slips.previous(ledger, prior_id, reader, live, now)
             snapshots = self.views(ledger, request_as_of)
             snapshots['policy'] = current['policy']
             rows = snapshots['catalog'].data
@@ -84,4 +84,5 @@ class SearchDesk:
     def receipt(self, identifier, reader=Reader()):
         with self.store.transaction(read=True) as ledger:
             now = self.clock()
-            return slips.readback(ledger, identifier, reader, self.binding(self.views(ledger, now), reader, now))
+            live = self.binding(self.views(ledger, now), reader, now)
+            return slips.readback(ledger, identifier, reader, live, now)

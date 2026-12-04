@@ -28,3 +28,7 @@ AI/ML - 搜索与推荐。实验配置和成熟反馈 → 同互斥层稳定分�
 | TRAP-50 | 通道的原始得分尺度不同 | 按名次归并保留来源 | `src/meterdispatch/help_recall/matching.py` | `tests/test_help_recall.py::TestCandidateDiscovery::test_lane_scale_invariant_and_derived_from_ranks` |
 | TRAP-53 | 长短查询混跑导致上下文串扰 | 每次检索单独处理请求的候选与上下文 | `src/meterdispatch/help_recall/service.py` | `tests/test_help_recall.py::TestCandidateDiscovery::test_mixed_query_sequence_does_not_poison_the_recall` |
 | TRAP-54 | 授权窗口或上游版本变化 | 拒绝旧回执的回读与复用 | `src/meterdispatch/exposure_receipt/audit.py` | `tests/test_exposure_receipt.py::TestReceiptGuard::test_reverification_rejects_changed_document_window` |
+| TRAP-58 | 召回预算截断后活动缺臂 | 缺臂活动整组不进召回与分流 | `src/meterdispatch/help_recall/service.py` `src/meterdispatch/activities.py` | `tests/test_help_recall.py::TestRecallBudget::test_partial_activity_never_enters_recall` |
+| TRAP-59 | 补齐最贴题活动挤掉其他可投放活动 | 按可容纳的完整活动数打包，再按名次挑选 | `src/meterdispatch/help_recall/service.py` | `tests/test_help_recall.py::TestRecallBudget::test_oversized_activity_is_skipped_for_a_smaller_complete_one` |
+| TRAP-60 | 标准入口排在截断线之后 | 标准入口始终保留，供回退使用 | `src/meterdispatch/help_recall/service.py` | `tests/test_help_recall.py::TestRecallBudget::test_baseline_survives_past_the_cutoff` |
+| TRAP-61 | 实验臂离开投放窗 | 引用该活动的曝光签回读失效 | `src/meterdispatch/exposure_receipt/audit.py` `src/meterdispatch/exposure_receipt/service.py` | `tests/test_exposure_receipt.py::TestActivityReceiptWindow::test_any_arm_past_window_expires_receipt` |

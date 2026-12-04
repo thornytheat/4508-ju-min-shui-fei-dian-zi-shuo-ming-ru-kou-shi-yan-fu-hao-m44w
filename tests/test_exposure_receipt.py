@@ -48,3 +48,40 @@ class TestReceiptGuard(unittest.TestCase):
         with self.store.transaction(read=True) as ledger, self.assertRaises(Fault) as error:
             retry(ledger,'receipt-origin',dict(self.raw,text='明日事项'),self.actor,self.binding)
         self.assertEqual(error.exception.reason,'REQUEST_ID_CONFLICT')
+
+
+class TestActivityReceiptWindow(unittest.TestCase):
+    def setUp(self):
+        temporary = TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.store = Database(Path(temporary.name)/'proof.db')
+        self.actor = Reader('operator', ('public','reader'))
+        self.raw = {'text': '本日事项', 'id': 'arm-origin'}
+        self.guard = {'statement/usage-explain': {'layer': 'statement', 'campaign': 'usage-explain', 'arms': [
+            {'key': 'arm-a', 'starts': 10, 'ends': 100},
+            {'key': 'arm-b', 'starts': 10, 'ends': 100},
+        ]}}
+        with self.store.transaction(write=True) as ledger:
+            heads = {name: ledger.append(name, 0, 20, {}, 'start') for name in CHANNELS}
+            self.binding = Binding.for_editions(heads)
+            from meterdispatch.storage import fingerprint
+            ledger.put_receipt('arm-origin', audience(self.actor), fingerprint(self.raw), self.binding.digest(),
+                               {'id': 'arm-origin', 'query': {'normalized': '本日事项'}, 'context': {},
+                                'activity_guard': self.guard}, 32)
+
+    def test_arm_in_window_reads_back(self):
+        # TRAP-61: an activity still delivering keeps its receipt usable.
+        with self.store.transaction(read=True) as ledger:
+            self.assertEqual(load(ledger, 'arm-origin', self.actor, self.binding, 50)['audience'],
+                             audience(self.actor))
+
+    def test_any_arm_past_window_expires_receipt(self):
+        # TRAP-61: once any arm leaves its delivery window the receipt is refused.
+        with self.store.transaction(read=True) as ledger, self.assertRaises(Fault) as error:
+            load(ledger, 'arm-origin', self.actor, self.binding, 100)
+        self.assertEqual(error.exception.reason, 'RECEIPT_EXPIRED')
+
+    def test_expired_activity_is_not_offered_as_prior_context(self):
+        with self.store.transaction(read=True) as ledger:
+            self.assertEqual(previous(ledger, 'arm-origin', self.actor, self.binding, 101),
+                             (None, 'expired'))

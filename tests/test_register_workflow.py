@@ -21,6 +21,22 @@ class TestRegisterWorkflow(unittest.TestCase):
         self.actor = Reader.decode(self.source['reader'])
         self.output = configuration()['result']
 
+    def test_experiment_arm_leaving_window_expires_its_receipt(self):
+        # TRAP-61: once any arm of the selected activity passes its delivery
+        # window the receipt must be refused on readback.
+        opening = self.desk.query(self.source['query'], self.actor)
+        self.assertEqual(opening['decision']['reason'], 'TRIAL_CHANNEL')
+        self.assertTrue(opening['activity_guard'])
+        arm_end = max(arm['ends'] for detail in opening['activity_guard'].values()
+                      for arm in detail['arms'])
+        later = self.open_with(arm_end)
+        with self.assertRaises(Fault) as expired:
+            later.receipt(opening['id'], self.actor)
+        self.assertEqual(expired.exception.reason, 'RECEIPT_EXPIRED')
+
+    def open_with(self, clock):
+        return SearchDesk(self.path, clock=lambda: clock)
+
     def open(self):
         return SearchDesk(self.path, clock=lambda: self.wave['clock'])
 

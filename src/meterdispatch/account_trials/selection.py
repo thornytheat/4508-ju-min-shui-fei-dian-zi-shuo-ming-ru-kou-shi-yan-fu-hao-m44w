@@ -2,6 +2,7 @@ from hashlib import sha256
 from collections import defaultdict
 from collections import Counter
 
+from ..activities import complete_activity
 from .contracts import Decision, Offer
 
 
@@ -79,11 +80,17 @@ def allocate(prospects, demand, measures, settings, reader):
 
 
 def allocation_grid(groups):
-    """Publish deterministic, nonoverlapping ranges for the configured front door."""
+    """Publish deterministic, nonoverlapping ranges for the configured front door.
+
+    Only complete activities claim front-door traffic; an activity missing an arm
+    is skipped rather than consuming a range it cannot deploy.
+    """
     lower, ranges = 0, []
     for campaign, arms in groups:
         budget = arms[0].card['attrs']['experiment_bps']
         if any(node.card['attrs']['experiment_bps'] != budget for node in arms):
+            continue
+        if not complete_activity(arms):
             continue
         upper = min(10000, lower + budget)
         if lower < upper:

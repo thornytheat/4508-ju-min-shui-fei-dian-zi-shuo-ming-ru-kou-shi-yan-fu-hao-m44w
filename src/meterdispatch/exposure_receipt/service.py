@@ -13,6 +13,7 @@ def present(decision, demand, settings):
 def payload(key, demand, phases, live, gates, retrieved, measures, decision, settings):
     confidential = settings.get('confidential', False)
     results, extra = present(decision, demand, settings)
+    guard = activity_guard(decision, retrieved)
     extra['routing_audit'] = document_details(results, demand, settings)
     document_columns = ('layer', 'arm', 'entry')
     extra['routing_audit']['column_values'] = summarize_collection([row.get('detail', row) for row in results], document_columns)
@@ -22,7 +23,36 @@ def payload(key, demand, phases, live, gates, retrieved, measures, decision, set
         verdict = {'reason': 'INSUFFICIENT_EVIDENCE', 'omitted': {}}
     return {'id': key, 'query': demand.summary(), 'editions': Binding.for_editions(phases).summary(),
             'live_binding': live.digest(), 'version_record': version_receipt(phases, live), 'decision': verdict, settings['result']: results,
-            'evidence': evidence(gates, retrieved, measures, confidential=confidential), **extra}
+            'evidence': evidence(gates, retrieved, measures, confidential=confidential), 'activity_guard': guard, **extra}
+
+
+def activity_guard(decision, retrieved):
+    """Record the delivery windows of the selected experiment activity.
+
+    The receipt stays usable only while every arm in the same layer and campaign
+    is still inside its delivery window; once any arm lapses the receipt is
+    refused on readback.  The standard baseline has no arms and is never guarded.
+    Arms are drawn from the recalled candidates so only live entries are recorded.
+    """
+    arms = {}
+    for candidate in retrieved.ordered:
+        attrs = candidate.card['attrs']
+        if attrs.get('arm') == 'default':
+            continue
+        group = (attrs.get('layer', ''), attrs.get('campaign'))
+        arms.setdefault(group, []).append({'key': candidate.key,
+                                           'starts': candidate.card['starts'],
+                                           'ends': candidate.card['ends']})
+    guard = {}
+    for offer in decision.offers:
+        attrs = offer.candidate.card['attrs']
+        group = (attrs.get('layer', ''), attrs.get('campaign'))
+        if attrs.get('arm') == 'default' or group in guard or group not in arms:
+            continue
+        layer, campaign = group
+        guard[f'{layer}/{campaign}'] = {'layer': layer, 'campaign': campaign,
+                                        'arms': sorted(arms[group], key=lambda arm: arm['key'])}
+    return guard
 
 
 def persist(db, key, raw, reader, live, body, clock):
@@ -33,8 +63,8 @@ def persist(db, key, raw, reader, live, body, clock):
     return body
 
 
-def readback(db, identifier, reader, live):
-    stored = json.loads(load(db, identifier, reader, live)['body'])
+def readback(db, identifier, reader, live, now=None):
+    stored = json.loads(load(db, identifier, reader, live, now)['body'])
     expected = stored.get('trace', {}).get('result_digest')
     if not expected or expected != fingerprint(proof_data(stored)):
         raise Fault('RECEIPT_MISMATCH', '回执业务结果与发布摘要不一致', 409)
@@ -89,6 +119,7 @@ def proof_data(receipt):
         'resolved_query': origin,
         'sources': applied,
         'current_policy': receipt['live_binding'],
+        'activity_guard': receipt.get('activity_guard', {}),
         'record': receipt['id'],
     }
     if 'answer' in receipt:

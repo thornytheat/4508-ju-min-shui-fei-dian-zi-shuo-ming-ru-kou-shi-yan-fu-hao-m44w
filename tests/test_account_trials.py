@@ -53,3 +53,26 @@ class TestOperatingOutcome(unittest.TestCase):
         answer = self.options().offers[0].detail
         self.assertIn('layer', answer['placement'])
         self.assertIsNotNone(answer['placement']['layer'])
+
+
+def offer(campaign, arm, quota, priority, *, bps=10000, layer='statement', title=None):
+    from meterdispatch.help_recall.contracts import Candidate
+    attrs = {'campaign': campaign, 'arm': arm, 'quota': quota, 'layer': layer,
+             'statement': 'any', 'delivery': 'any', 'priority': priority,
+             'experiment_bps': bps, 'salt': 'stable-december', 'destination': f'/statement/{campaign}',
+             'large_print': 1, 'languages': ['zh-cn'], 'quarters': ['2026q4']}
+    card = {'key': f'{campaign}-{arm}', 'title': title or campaign, 'attrs': attrs,
+            'starts': 1790000000, 'ends': 4000000000}
+    return Candidate(key=card['key'], ranks=(('register', 1),), lexical_matches=(), strength=1.0, card=card)
+
+
+class TestAllocationSkipsPartialActivity(unittest.TestCase):
+    def test_partial_activity_does_not_consume_front_door(self):
+        # TRAP-58: an activity missing one arm must not claim a traffic range; a
+        # complete activity that follows it still routes.
+        from meterdispatch.account_trials.selection import allocation_grid
+        groups = [('broken', [offer('broken', 'a', 10000, 9)]),
+                  ('whole', [offer('whole', 'a', 5000, 3, bps=2000),
+                             offer('whole', 'b', 5000, 3, bps=2000)])]
+        ranges = allocation_grid(groups)
+        self.assertEqual([campaign for _, _, campaign, _ in ranges], ['whole'])
