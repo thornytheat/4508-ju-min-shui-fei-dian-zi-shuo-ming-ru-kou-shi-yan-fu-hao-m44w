@@ -1,0 +1,287 @@
+{
+  "effective": 1790000000,
+  "reader": {
+    "name": "meter-reed-18",
+    "roles": [
+      "billing-patron"
+    ]
+  },
+  "catalog": [
+    {
+      "key": "W-STD",
+      "title": "居民账单标准说明",
+      "content": "账单说明 账期与表号核对。",
+      "aliases": [
+        "账单说明"
+      ],
+      "region": "east",
+      "family": "route-statement",
+      "source": "municipal",
+      "starts": 1790000000,
+      "ends": 4000000000,
+      "roles": [
+        "public"
+      ],
+      "attrs": {
+        "arm": "default",
+        "campaign": "standard",
+        "quota": 10000,
+        "layer": "statement",
+        "statement": "any",
+        "delivery": "any",
+        "priority": 1,
+        "experiment_bps": 10000,
+        "salt": "stable-december",
+        "destination": "/statement/ledger",
+        "large_print": 1,
+        "languages": [
+          "zh-cn",
+          "en"
+        ],
+        "quarters": [
+          "2026q4",
+          "2027q1"
+        ]
+      }
+    },
+    {
+      "key": "W-WHY-A",
+      "title": "本期用量为何变化入口",
+      "content": "账单说明 居民用量明细。",
+      "aliases": [
+        "账单说明"
+      ],
+      "region": "east",
+      "family": "route-statement",
+      "source": "municipal",
+      "starts": 1790000000,
+      "ends": 4000000000,
+      "roles": [
+        "public"
+      ],
+      "attrs": {
+        "arm": "a",
+        "campaign": "usage-explain",
+        "quota": 5000,
+        "layer": "statement",
+        "statement": "any",
+        "delivery": "any",
+        "priority": 8,
+        "experiment_bps": 10000,
+        "salt": "stable-december",
+        "destination": "/statement/usage",
+        "large_print": 1,
+        "languages": [
+          "zh-cn",
+          "en"
+        ],
+        "quarters": [
+          "2026q4",
+          "2027q1"
+        ]
+      }
+    },
+    {
+      "key": "W-WHY-B",
+      "title": "本期调价分栏入口",
+      "content": "账单说明 按供水阶梯说明。",
+      "aliases": [
+        "账单说明"
+      ],
+      "region": "east",
+      "family": "route-statement",
+      "source": "municipal",
+      "starts": 1790000000,
+      "ends": 4000000000,
+      "roles": [
+        "public"
+      ],
+      "attrs": {
+        "arm": "b",
+        "campaign": "usage-explain",
+        "quota": 5000,
+        "layer": "statement",
+        "statement": "any",
+        "delivery": "any",
+        "priority": 8,
+        "experiment_bps": 10000,
+        "salt": "stable-december",
+        "destination": "/statement/grouped",
+        "large_print": 1,
+        "languages": [
+          "zh-cn",
+          "en"
+        ],
+        "quarters": [
+          "2026q4",
+          "2027q1"
+        ]
+      }
+    },
+    {
+      "key": "W-QR-A",
+      "title": "扫码账单辅助入口 甲",
+      "content": "按手机账单说明提示核对金额。",
+      "aliases": [
+        "账单说明"
+      ],
+      "region": "east",
+      "family": "route-statement",
+      "source": "municipal",
+      "starts": 1790000000,
+      "ends": 4000000000,
+      "roles": [
+        "public"
+      ],
+      "attrs": {
+        "arm": "a",
+        "campaign": "qr-assist",
+        "quota": 4500,
+        "layer": "statement",
+        "statement": "any",
+        "delivery": "any",
+        "priority": 4,
+        "experiment_bps": 1500,
+        "salt": "qr-epoch",
+        "destination": "/statement/qr",
+        "large_print": 1,
+        "languages": [
+          "zh-cn",
+          "en"
+        ],
+        "quarters": [
+          "2026q4",
+          "2027q1"
+        ]
+      }
+    },
+    {
+      "key": "W-QR-B",
+      "title": "扫码账单辅助入口 乙",
+      "content": "识别账期后展示辅助账单说明。",
+      "aliases": [
+        "账单说明"
+      ],
+      "region": "east",
+      "family": "route-statement",
+      "source": "municipal",
+      "starts": 1790000000,
+      "ends": 4000000000,
+      "roles": [
+        "public"
+      ],
+      "attrs": {
+        "arm": "b",
+        "campaign": "qr-assist",
+        "quota": 5500,
+        "layer": "statement",
+        "statement": "any",
+        "delivery": "any",
+        "priority": 4,
+        "experiment_bps": 1500,
+        "salt": "qr-epoch",
+        "destination": "/statement/qr-lines",
+        "large_print": 1,
+        "languages": [
+          "zh-cn",
+          "en"
+        ],
+        "quarters": [
+          "2026q4",
+          "2027q1"
+        ]
+      }
+    },
+    {
+      "key": "W-SHARE",
+      "title": "宿舍合用账单说明",
+      "content": "含分表核验常见问题。",
+      "aliases": [
+        "账单说明"
+      ],
+      "region": "east",
+      "family": "route-statement",
+      "source": "municipal",
+      "starts": 1790000000,
+      "ends": 4000000000,
+      "roles": [
+        "public"
+      ],
+      "attrs": {
+        "arm": "default",
+        "campaign": "standard",
+        "quota": 10000,
+        "layer": "hall",
+        "statement": "shared",
+        "delivery": "any",
+        "priority": 1,
+        "experiment_bps": 10000,
+        "salt": "stable-december",
+        "destination": "/statement/dormitory",
+        "large_print": 1,
+        "languages": [
+          "zh-cn",
+          "en"
+        ],
+        "quarters": [
+          "2026q4",
+          "2027q1"
+        ]
+      }
+    }
+  ],
+  "dictionary": [
+    {
+      "key": "desk-words",
+      "from": "电子账单",
+      "to": "账单说明",
+      "mode": "replace",
+      "priority": 5
+    },
+    {
+      "key": "general-note",
+      "from": "查一查",
+      "to": "账单说明",
+      "mode": "expand",
+      "priority": 1
+    }
+  ],
+  "policy": [],
+  "signals": [
+    {
+      "key": "0-original",
+      "subject": "W-WHY-A",
+      "schema": "outcome.v1",
+      "sampled": 1790003500,
+      "arrived": 1790003510,
+      "values": {
+        "account": "subscriber-baseline-a",
+        "outcome": "ok"
+      }
+    },
+    {
+      "key": "1-original",
+      "subject": "W-WHY-B",
+      "schema": "outcome.v1",
+      "sampled": 1790003500,
+      "arrived": 1790003510,
+      "values": {
+        "account": "subscriber-baseline-b",
+        "outcome": "ok"
+      }
+    }
+  ],
+  "query": {
+    "id": "opening-request",
+    "text": "电子账单",
+    "at": 1790003900,
+    "start": 1790004400,
+    "stop": 1790008100,
+    "filters": {
+      "account": "meter-reed-18",
+      "layer": "statement",
+      "delivery": "web"
+    },
+    "limit": 4
+  }
+}

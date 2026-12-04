@@ -1,0 +1,472 @@
+{
+  "clock": 1790016000,
+  "steps": [
+    {
+      "action": "stage",
+      "payload": {
+        "ticket": "counter-revision",
+        "channel": "catalog",
+        "base": 1,
+        "operations": [
+          {
+            "key": "W-WHY-A",
+            "title": "本期用量为何变化入口",
+            "content": "账单说明 居民用量明细。\n本条目由值班人员复核。",
+            "aliases": [
+              "账单说明"
+            ],
+            "region": "east",
+            "family": "route-statement",
+            "source": "municipal",
+            "starts": 1790000000,
+            "ends": 4000000000,
+            "roles": [
+              "public"
+            ],
+            "attrs": {
+              "arm": "a",
+              "campaign": "usage-explain",
+              "quota": 5000,
+              "layer": "statement",
+              "statement": "any",
+              "delivery": "any",
+              "priority": 8,
+              "experiment_bps": 10000,
+              "salt": "stable-december",
+              "destination": "/statement/usage",
+              "large_print": 1,
+              "languages": [
+                "zh-cn",
+                "en"
+              ],
+              "quarters": [
+                "2026q4",
+                "2027q1"
+              ]
+            }
+          },
+          {
+            "key": "unclear-entry",
+            "title": "本期用量为何变化入口",
+            "content": "账单说明 居民用量明细。\n本条目由值班人员复核。",
+            "aliases": [
+              "账单说明"
+            ],
+            "region": "east",
+            "family": "route-statement",
+            "source": "municipal",
+            "starts": 1790000000,
+            "ends": 4000000000,
+            "roles": [
+              "public"
+            ],
+            "attrs": {
+              "arm": "a",
+              "campaign": "usage-explain",
+              "quota": 5000,
+              "layer": "statement",
+              "statement": "any",
+              "delivery": "any",
+              "priority": 8,
+              "experiment_bps": 10000,
+              "salt": "stable-december",
+              "destination": "/statement/usage",
+              "unexpected": "??",
+              "large_print": 1,
+              "languages": [
+                "zh-cn",
+                "en"
+              ],
+              "quarters": [
+                "2026q4",
+                "2027q1"
+              ]
+            }
+          },
+          {
+            "key": "W-WHY-A",
+            "title": "本期用量为何变化入口",
+            "content": "账单说明 居民用量明细。\n本条目由值班人员复核。",
+            "aliases": [
+              "账单说明"
+            ],
+            "region": "east",
+            "family": "route-statement",
+            "source": "municipal",
+            "starts": 1790000000,
+            "ends": 4000000000,
+            "roles": [
+              "public"
+            ],
+            "attrs": {
+              "arm": "a",
+              "campaign": "usage-explain",
+              "quota": 5000,
+              "layer": "statement",
+              "statement": "any",
+              "delivery": "any",
+              "priority": 8,
+              "experiment_bps": 10000,
+              "salt": "stable-december",
+              "destination": "/statement/usage",
+              "large_print": 1,
+              "languages": [
+                "zh-cn",
+                "en"
+              ],
+              "quarters": [
+                "2026q4",
+                "2027q1"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "action": "publish",
+      "payload": {
+        "ticket": "counter-revision",
+        "effective": 1790004810
+      }
+    },
+    {
+      "action": "stage",
+      "payload": {
+        "ticket": "counter-arrivals",
+        "channel": "signals",
+        "base": 1,
+        "operations": [
+          {
+            "key": "unsupported",
+            "subject": "W-WHY-B",
+            "schema": "unknown-v9",
+            "sampled": 1790005100,
+            "arrived": 1790005110,
+            "values": {
+              "account": "subscriber-baseline-b",
+              "outcome": "ok"
+            }
+          },
+          {
+            "key": "wrong-clock-order",
+            "subject": "W-WHY-B",
+            "schema": "outcome.v1",
+            "sampled": 1790005100,
+            "arrived": 1790005000,
+            "values": {
+              "account": "subscriber-baseline-b",
+              "outcome": "ok"
+            }
+          },
+          {
+            "key": "fresh-counter",
+            "subject": "W-WHY-B",
+            "schema": "outcome.v1",
+            "sampled": 1790005220,
+            "arrived": 1790005230,
+            "values": {
+              "account": "subscriber-baseline-b",
+              "outcome": "ok"
+            }
+          },
+          {
+            "key": "arrives-after-cutoff",
+            "subject": "W-WHY-B",
+            "schema": "outcome.v1",
+            "sampled": 1790005400,
+            "arrived": 1790006000,
+            "values": {
+              "account": "subscriber-baseline-b",
+              "outcome": "ok"
+            }
+          },
+          {
+            "key": "biased-0",
+            "subject": "W-WHY-B",
+            "schema": "outcome.v1",
+            "sampled": 1790005190,
+            "arrived": 1790005200,
+            "values": {
+              "account": "subscriber-0",
+              "outcome": "ok"
+            }
+          },
+          {
+            "key": "biased-1",
+            "subject": "W-WHY-B",
+            "schema": "outcome.v1",
+            "sampled": 1790005191,
+            "arrived": 1790005201,
+            "values": {
+              "account": "subscriber-1",
+              "outcome": "ok"
+            }
+          },
+          {
+            "key": "biased-2",
+            "subject": "W-WHY-B",
+            "schema": "outcome.v1",
+            "sampled": 1790005192,
+            "arrived": 1790005202,
+            "values": {
+              "account": "subscriber-2",
+              "outcome": "ok"
+            }
+          },
+          {
+            "key": "biased-3",
+            "subject": "W-WHY-B",
+            "schema": "outcome.v1",
+            "sampled": 1790005193,
+            "arrived": 1790005203,
+            "values": {
+              "account": "subscriber-3",
+              "outcome": "ok"
+            }
+          },
+          {
+            "key": "biased-4",
+            "subject": "W-WHY-B",
+            "schema": "outcome.v1",
+            "sampled": 1790005194,
+            "arrived": 1790005204,
+            "values": {
+              "account": "subscriber-4",
+              "outcome": "ok"
+            }
+          },
+          {
+            "key": "biased-5",
+            "subject": "W-WHY-B",
+            "schema": "outcome.v1",
+            "sampled": 1790005195,
+            "arrived": 1790005205,
+            "values": {
+              "account": "subscriber-5",
+              "outcome": "ok"
+            }
+          },
+          {
+            "key": "biased-6",
+            "subject": "W-WHY-B",
+            "schema": "outcome.v1",
+            "sampled": 1790005196,
+            "arrived": 1790005206,
+            "values": {
+              "account": "subscriber-6",
+              "outcome": "ok"
+            }
+          },
+          {
+            "key": "biased-7",
+            "subject": "W-WHY-B",
+            "schema": "outcome.v1",
+            "sampled": 1790005197,
+            "arrived": 1790005207,
+            "values": {
+              "account": "subscriber-7",
+              "outcome": "ok"
+            }
+          },
+          {
+            "key": "biased-8",
+            "subject": "W-WHY-B",
+            "schema": "outcome.v1",
+            "sampled": 1790005198,
+            "arrived": 1790005208,
+            "values": {
+              "account": "subscriber-8",
+              "outcome": "ok"
+            }
+          },
+          {
+            "key": "biased-9",
+            "subject": "W-WHY-B",
+            "schema": "outcome.v1",
+            "sampled": 1790005199,
+            "arrived": 1790005209,
+            "values": {
+              "account": "subscriber-9",
+              "outcome": "ok"
+            }
+          },
+          {
+            "key": "biased-10",
+            "subject": "W-WHY-B",
+            "schema": "outcome.v1",
+            "sampled": 1790005200,
+            "arrived": 1790005210,
+            "values": {
+              "account": "subscriber-10",
+              "outcome": "ok"
+            }
+          },
+          {
+            "key": "biased-11",
+            "subject": "W-WHY-B",
+            "schema": "outcome.v1",
+            "sampled": 1790005201,
+            "arrived": 1790005211,
+            "values": {
+              "account": "subscriber-11",
+              "outcome": "ok"
+            }
+          },
+          {
+            "key": "biased-12",
+            "subject": "W-WHY-B",
+            "schema": "outcome.v1",
+            "sampled": 1790005202,
+            "arrived": 1790005212,
+            "values": {
+              "account": "subscriber-12",
+              "outcome": "ok"
+            }
+          },
+          {
+            "key": "biased-13",
+            "subject": "W-WHY-B",
+            "schema": "outcome.v1",
+            "sampled": 1790005203,
+            "arrived": 1790005213,
+            "values": {
+              "account": "subscriber-13",
+              "outcome": "ok"
+            }
+          },
+          {
+            "key": "biased-14",
+            "subject": "W-WHY-B",
+            "schema": "outcome.v1",
+            "sampled": 1790005204,
+            "arrived": 1790005214,
+            "values": {
+              "account": "subscriber-14",
+              "outcome": "ok"
+            }
+          },
+          {
+            "key": "biased-15",
+            "subject": "W-WHY-B",
+            "schema": "outcome.v1",
+            "sampled": 1790005205,
+            "arrived": 1790005215,
+            "values": {
+              "account": "subscriber-15",
+              "outcome": "ok"
+            }
+          },
+          {
+            "key": "biased-16",
+            "subject": "W-WHY-B",
+            "schema": "outcome.v1",
+            "sampled": 1790005206,
+            "arrived": 1790005216,
+            "values": {
+              "account": "subscriber-16",
+              "outcome": "ok"
+            }
+          },
+          {
+            "key": "biased-17",
+            "subject": "W-WHY-B",
+            "schema": "outcome.v1",
+            "sampled": 1790005207,
+            "arrived": 1790005217,
+            "values": {
+              "account": "subscriber-17",
+              "outcome": "ok"
+            }
+          },
+          {
+            "key": "biased-18",
+            "subject": "W-WHY-B",
+            "schema": "outcome.v1",
+            "sampled": 1790005208,
+            "arrived": 1790005218,
+            "values": {
+              "account": "subscriber-18",
+              "outcome": "ok"
+            }
+          },
+          {
+            "key": "biased-19",
+            "subject": "W-WHY-B",
+            "schema": "outcome.v1",
+            "sampled": 1790005209,
+            "arrived": 1790005219,
+            "values": {
+              "account": "subscriber-19",
+              "outcome": "ok"
+            }
+          },
+          {
+            "key": "biased-20",
+            "subject": "W-WHY-B",
+            "schema": "outcome.v1",
+            "sampled": 1790005210,
+            "arrived": 1790005220,
+            "values": {
+              "account": "subscriber-20",
+              "outcome": "ok"
+            }
+          },
+          {
+            "key": "biased-21",
+            "subject": "W-WHY-B",
+            "schema": "outcome.v1",
+            "sampled": 1790005211,
+            "arrived": 1790005221,
+            "values": {
+              "account": "subscriber-21",
+              "outcome": "ok"
+            }
+          },
+          {
+            "key": "biased-22",
+            "subject": "W-WHY-B",
+            "schema": "outcome.v1",
+            "sampled": 1790005212,
+            "arrived": 1790005222,
+            "values": {
+              "account": "subscriber-22",
+              "outcome": "ok"
+            }
+          },
+          {
+            "key": "biased-23",
+            "subject": "W-WHY-B",
+            "schema": "outcome.v1",
+            "sampled": 1790005213,
+            "arrived": 1790005223,
+            "values": {
+              "account": "subscriber-23",
+              "outcome": "ok"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "action": "publish",
+      "payload": {
+        "ticket": "counter-arrivals",
+        "effective": 1790005080
+      }
+    }
+  ],
+  "query": {
+    "id": "revision-request",
+    "text": "电子账单",
+    "at": 1790005800,
+    "start": 1790004400,
+    "stop": 1790008100,
+    "filters": {
+      "account": "meter-reed-18",
+      "layer": "statement",
+      "delivery": "web"
+    },
+    "limit": 4
+  }
+}

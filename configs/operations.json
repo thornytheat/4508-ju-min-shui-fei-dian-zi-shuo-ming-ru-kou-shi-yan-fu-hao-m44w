@@ -1,0 +1,90 @@
+{
+  "intent": "route-statement",
+  "attributes": {
+    "arm": {
+      "type": "text"
+    },
+    "campaign": {
+      "type": "text"
+    },
+    "quota": {
+      "type": "number",
+      "min": 0,
+      "max": 1000000000000
+    },
+    "layer": {
+      "type": "text"
+    },
+    "statement": {
+      "type": "text"
+    },
+    "delivery": {
+      "type": "text"
+    },
+    "priority": {
+      "type": "number",
+      "min": 0,
+      "max": 1000000000000
+    },
+    "experiment_bps": {
+      "type": "number",
+      "min": 0,
+      "max": 1000000000000
+    },
+    "salt": {
+      "type": "text"
+    },
+    "destination": {
+      "type": "text"
+    },
+    "large_print": {
+      "type": "number",
+      "min": 0,
+      "max": 1000000000000
+    },
+    "languages": {
+      "type": "set"
+    },
+    "quarters": {
+      "type": "set"
+    }
+  },
+  "filters": {
+    "account": {
+      "type": "text"
+    },
+    "layer": {
+      "type": "text"
+    },
+    "delivery": {
+      "type": "text"
+    },
+    "large_print": {
+      "type": "number",
+      "min": 0,
+      "max": 1000000000000
+    },
+    "language": {
+      "type": "text"
+    },
+    "quarter": {
+      "type": "text"
+    }
+  },
+  "schemas": {
+    "outcome.v1": {
+      "account": "text",
+      "outcome": "text"
+    }
+  },
+  "channels": {
+    "isolation-layer": 1.2
+  },
+  "result": "channels",
+  "signal_ttl": 4000,
+  "maturity_seconds": 180,
+  "minimum_exposures": 12,
+  "failure_pct": 15,
+  "chi_square_threshold": 7.88,
+  "confidential": false
+}
